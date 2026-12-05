@@ -2,170 +2,402 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Архитектурное Портфолио</title>
-    <meta name="description" content="Индивидуальное проектирование частных домов. Функциональность, эстетика и комфорт. Архитектор Булат.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef2f7">
+    <meta name="color-scheme" content="light dark">
+    <title>Bulat. The architect. | Архитектурное портфолио</title>
+    <meta name="description" content="Индивидуальное проектирование частных домов, вилл и коммерческих зданий. Архитектурное портфолио Bulat. The architect.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <header>
-        <div class="logo">БУЛАТ АРХИТЕКТОР</div>
-        <div class="nav-links">
-            <a href="#footer" class="contact-link">Контакты</a>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+    <div class="arch-backdrop" aria-hidden="true">
+        <div class="arch-figure arch-figure--cube">
+            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
+                <polygon points="120,24 206,72 206,168 120,216 34,168 34,72" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <path d="M120 24v96m0 0 86-48M120 120 34 72m86 48v96" vector-effect="non-scaling-stroke"/>
+                <polygon points="120,56 178,88 120,120 62,88" fill="var(--geo-fill-accent)" vector-effect="non-scaling-stroke"/>
+            </svg>
         </div>
+        <div class="arch-figure arch-figure--compass">
+            <svg viewBox="0 0 260 260" fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="130" cy="130" r="104" vector-effect="non-scaling-stroke"/>
+                <circle cx="130" cy="130" r="64" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
+                <rect x="56" y="56" width="148" height="148" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <path d="M14 130h232M130 14v232" vector-effect="non-scaling-stroke"/>
+            </svg>
+        </div>
+        <div class="arch-figure arch-figure--truss">
+            <svg viewBox="0 0 280 180" fill="none" stroke="currentColor" stroke-width="1">
+                <polygon points="20,148 140,28 260,148" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <path d="M140 28v120M80 88v60M200 88v60M80 88l60 60M200 88l-60 60" vector-effect="non-scaling-stroke"/>
+                <line x1="8" y1="148" x2="272" y2="148" vector-effect="non-scaling-stroke"/>
+            </svg>
+        </div>
+        <div class="arch-figure arch-figure--plan">
+            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M36 36h168v72h-84v96H36z" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <path d="M36 108h84m0-72v72m-42 42a42 42 0 0 1 42 42" vector-effect="non-scaling-stroke"/>
+                <path d="M22 26v20M12 36h20" vector-effect="non-scaling-stroke"/>
+            </svg>
+        </div>
+        <div class="arch-figure arch-figure--cantilever">
+            <svg viewBox="0 0 220 140" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="18" y="34" width="184" height="30" fill="var(--geo-fill-accent)" vector-effect="non-scaling-stroke"/>
+                <rect x="44" y="64" width="96" height="54" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <line x1="12" y1="118" x2="208" y2="118" vector-effect="non-scaling-stroke"/>
+            </svg>
+        </div>
+    </div>
+    <header class="site-header">
+        <nav class="nav-capsule" aria-label="Основная навигация">
+            <a href="index.html" class="wordmark" aria-label="Bulat. The architect. На главную">
+                <svg class="wordmark-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5z"/>
+                        <path d="M12 2.5v9.5m0 0 8.5-4.8M12 12 3.5 7.2"/>
+                    </svg>
+                <span>Bulat. The architect.</span>
+            </a>
+            <div class="nav-actions">
+                <a href="#projects" class="nav-link">Проекты</a>
+                <a href="https://www.instagram.com/bulat_architecture?gwpx=MTVjcWt6M3k3amV3Yw==" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram Bulat. The architect.">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+                        <circle cx="12" cy="12" r="4.2"/>
+                        <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span class="nav-link-label">Instagram</span>
+                </a>
+                <a href="#footer" class="nav-link">Контакты</a>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </nav>
     </header>
 
-    <section class="hero">
-        <h1>Современная Архитектура</h1>
-        <p>Индивидуальное проектирование частных домов. Функциональность, эстетика и комфорт.</p>
-    </section>
+    <main>
+        <section class="hero">
+            <div class="hero-media">
+                <img src="main.jpg" width="3888" height="2430" alt="Архитектурный павильон с отражением в воде" fetchpriority="high" decoding="async">
+                <div class="hero-scrim" aria-hidden="true"></div>
+            </div>
+            <div class="container hero-inner">
+                <div class="hero-glass-sheet">
+                    <h1>Архитектура, выверенная до линии</h1>
+                    <p>Индивидуальное проектирование частных домов, загородных резиденций и коммерческих объектов. Планировки, фасады и авторский надзор от Bulat. The architect.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Смотреть проекты</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </a>
+                        <a href="https://www.instagram.com/bulat_architecture?gwpx=MTVjcWt6M3k3amV3Yw==" class="btn btn-hero-ghost" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+                        <circle cx="12" cy="12" r="4.2"/>
+                        <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/>
+                    </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <main class="container">
-        <h2 class="section-title">Наши Проекты</h2>
-        <div class="gallery">
-            
-            <a href="project1.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project1-1.jpeg" class="card-img" alt="Проект 1" loading="lazy">
+        <section id="projects" class="portfolio-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Реализованные и концептуальные проекты</h2>
+                        <p class="section-lead">Двенадцать архитектурных решений: от компактных коттеджей с мансардой до многоуровневого апарт-отеля с чертежами и поэтажными планами.</p>
+                    </div>
+                    <div class="filter-dock" role="group" aria-label="Фильтр проектов по типу">
+                        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+                            <span>Все</span>
+                            <span class="filter-count">12</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="hitech" aria-pressed="false">
+                            <span>Хай-Тек</span>
+                            <span class="filter-count">5</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="classic" aria-pressed="false">
+                            <span>Классика</span>
+                            <span class="filter-count">4</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="special" aria-pressed="false">
+                            <span>Усадьбы и отель</span>
+                            <span class="filter-count">3</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="card-info">
-                    <h3>Проект №1</h3>
-                    <p class="summary">Стильный коттедж в стиле Хай-Тек с гаражом на 2 авто и террасами. Строгая геометрия форм и панорамное остекление.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
 
-            <a href="project2.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project2-1.jpeg" class="card-img" alt="Проект 2" loading="lazy">
+                <div class="gallery">
+                <a href="project1.html" class="card reveal" data-category="hitech">
+                    <div class="card-media">
+                        <img src="project1-1.jpeg" width="1280" height="720" alt="Стильный коттедж в стиле Хай-Тек с гаражом на 2 авто и террасами" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №01</span>
+                            <span class="card-frames">7 кадров</span>
+                        </div>
+                        <h3>Стильный коттедж в стиле Хай-Тек с гаражом на 2 авто и террасами</h3>
+                        <p class="card-summary">Двухэтажный коттедж с плоской кровлей, панорамным остеклением, террасами и гаражом на два авто.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project2.html" class="card reveal" data-category="hitech">
+                    <div class="card-media">
+                        <img src="project2-1.jpeg" width="1600" height="779" alt="Современная вилла с «черновой» кухней и огромной террасой на крыше" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №02</span>
+                            <span class="card-frames">5 кадров</span>
+                        </div>
+                        <h3>Современная вилла с «черновой» кухней и огромной террасой на крыше</h3>
+                        <p class="card-summary">Двухэтажная вилла с разделением на чистую и черновую кухни, навесом и эксплуатируемой террасой.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project3.html" class="card reveal" data-category="hitech">
+                    <div class="card-media">
+                        <img src="project3-1.jpeg" width="1280" height="720" alt="Современный семейный коттедж с гаражом и мастер-спальнями" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №03</span>
+                            <span class="card-frames">5 кадров</span>
+                        </div>
+                        <h3>Современный семейный коттедж с гаражом и мастер-спальнями</h3>
+                        <p class="card-summary">Семейный коттедж с теплым гаражом на два авто, двумя мастер-спальнями и зоной домашнего офиса.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project4.html" class="card reveal" data-category="classic">
+                    <div class="card-media">
+                        <img src="project4-1.jpeg" width="1280" height="720" alt="Респектабельная усадьба с «вторым светом» и комплексом кухонных помещений" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №04</span>
+                            <span class="card-frames">7 кадров</span>
+                        </div>
+                        <h3>Респектабельная усадьба с «вторым светом» и комплексом кухонных помещений</h3>
+                        <p class="card-summary">Двухэтажная усадьба со вторым светом, эркером, холодной комнатой и комплексом кухонных помещений.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project5.html" class="card reveal" data-category="hitech">
+                    <div class="card-media">
+                        <img src="project5-1.jpeg" width="1280" height="720" alt="Премиальная Hi-Tech резиденция: 4 мастер-спальни и гараж на 2 авто" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №05</span>
+                            <span class="card-frames">6 кадров</span>
+                        </div>
+                        <h3>Премиальная Hi-Tech резиденция: 4 мастер-спальни и гараж на 2 авто</h3>
+                        <p class="card-summary">Резиденция с четырьмя автономными мастер-спальнями, двумя гостиными залами и гаражом на два авто.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project6.html" class="card reveal" data-category="classic">
+                    <div class="card-media">
+                        <img src="project6-0.jpeg" width="2752" height="1536" alt="Классический семейный коттедж с кабинетом и «холодной» комнатой" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №06</span>
+                            <span class="card-frames">6 кадров</span>
+                        </div>
+                        <h3>Классический семейный коттедж с кабинетом и «холодной» комнатой</h3>
+                        <p class="card-summary">Практичный семейный коттедж с шестью жилыми комнатами, двумя кабинетами и холодной кладовой.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project7.html" class="card reveal" data-category="classic">
+                    <div class="card-media">
+                        <img src="project7-1.jpeg" width="1558" height="800" alt="Просторный двухэтажный коттедж с большой террасой и навесом для авто" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №07</span>
+                            <span class="card-frames">5 кадров</span>
+                        </div>
+                        <h3>Просторный двухэтажный коттедж с большой террасой и навесом для авто</h3>
+                        <p class="card-summary">Двухэтажный дом с полукруглым балконом, кухней 28 м² и крытой парковкой 10 на 6 метров.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project8.html" class="card reveal" data-category="classic">
+                    <div class="card-media">
+                        <img src="project8-1.jpeg" width="1600" height="748" alt="Статусная резиденция с панорамным эркером и большой крытой парковкой" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №08</span>
+                            <span class="card-frames">7 кадров</span>
+                        </div>
+                        <h3>Статусная резиденция с панорамным эркером и большой крытой парковкой</h3>
+                        <p class="card-summary">Резиденция с полукруглым застекленным эркером, тремя спальнями и капитальным навесом для авто.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project9.html" class="card reveal" data-category="special">
+                    <div class="card-media">
+                        <img src="project9-1.jpeg" width="1600" height="969" alt="Уютный дом с мансардой и грандиозной крытой террасой" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №09</span>
+                            <span class="card-frames">6 кадров</span>
+                        </div>
+                        <h3>Уютный дом с мансардой и грандиозной крытой террасой</h3>
+                        <p class="card-summary">Уютный дом с мансардой, просторной крытой террасой перед входом и четырьмя жилыми комнатами.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project10.html" class="card reveal" data-category="hitech">
+                    <div class="card-media">
+                        <img src="project10-1.jpeg" width="1599" height="899" alt="Премиальная Hi-Tech вилла с панорамным остеклением и служебной кухней" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №10</span>
+                            <span class="card-frames">14 кадров</span>
+                        </div>
+                        <h3>Премиальная Hi-Tech вилла с панорамным остеклением и служебной кухней</h3>
+                        <p class="card-summary">Вилла с панорамным остеклением, скрытой служебной кухней, постирочной и верхней террасой.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project11.html" class="card reveal" data-category="special">
+                    <div class="card-media">
+                        <img src="project11-1.jpeg" width="1600" height="900" alt="Просторная семейная усадьба с приватным внутренним двором" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №11</span>
+                            <span class="card-frames">3 кадров</span>
+                        </div>
+                        <h3>Просторная семейная усадьба с приватным внутренним двором</h3>
+                        <p class="card-summary">Двухэтажная усадьба Г-образной формы с приватным внутренним двором и 12-метровым навесом.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="project12.html" class="card reveal" data-category="special">
+                    <div class="card-media">
+                        <img src="project12-1.jpeg" width="1280" height="623" alt="Современный апарт-отель «Laram» с торговой галереей и панорамным рестораном на крыше" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-index">Проект №12</span>
+                            <span class="card-frames">10 кадров</span>
+                        </div>
+                        <h3>Современный апарт-отель «Laram» с торговой галереей и панорамным рестораном на крыше</h3>
+                        <p class="card-summary">Четырехэтажный комплекс с торговой галереей, молельными комнатами, студиями и рестораном на крыше.</p>
+                        <span class="card-action">
+                            <span>Смотреть проект</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                        </span>
+                    </div>
+                </a>
                 </div>
-                <div class="card-info">
-                    <h3>Проект №2</h3>
-                    <p class="summary">Современный загородный дом с уникальной архитектурой и продуманной планировкой для большой семьи.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project3.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project3-1.jpeg" class="card-img" alt="Проект 3" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №3</h3>
-                    <p class="summary">Минималистичный проект с акцентом на естественное освещение и интеграцию с окружающей средой.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project4.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project4-1.jpeg" class="card-img" alt="Проект 4" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №4</h3>
-                    <p class="summary">Просторная резиденция с использованием натуральных материалов в отделке фасада.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project5.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project5-1.jpeg" class="card-img" alt="Проект 5" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №5</h3>
-                    <p class="summary">Двухэтажный особняк с открытыми террасами и зоной барбекю.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project6.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project6-0.jpeg" class="card-img" alt="Проект 6" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №6</h3>
-                    <p class="summary">Элегантное решение для узкого участка с сохранением полного функционала.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project7.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project7-1.jpeg" class="card-img" alt="Проект 7" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №7</h3>
-                    <p class="summary">Архитектура, сочетающая в себе классические пропорции и современные технологии.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project8.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project8-1.jpeg" class="card-img" alt="Проект 8" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №8</h3>
-                    <p class="summary">Компактный и энергоэффективный дом для комфортного круглогодичного проживания.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project9.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project9-1.jpeg" class="card-img" alt="Проект 9" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №9</h3>
-                    <p class="summary">Премиальный коттедж с плоской кровлей и эксплуатируемой крышей.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project10.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project10-1.jpeg" class="card-img" alt="Проект 10" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №10</h3>
-                    <p class="summary">Усадьба в современном стиле с ландшафтным дизайном и просторным двором.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project11.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project11-1.jpeg" class="card-img" alt="Проект 11" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №11</h3>
-                    <p class="summary">Экологичный проект с использованием дерева и камня в экстерьере.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-            <a href="project12.html" class="card">
-                <div class="card-img-wrapper">
-                    <img src="project12-1.jpeg" class="card-img" alt="Проект 12" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <h3>Проект №12</h3>
-                    <p class="summary">Эксклюзивный архитектурный проект с авторским надзором на каждом этапе.</p>
-                    <span>Смотреть детали &rarr;</span>
-                </div>
-            </a>
-
-        </div>
+            </div>
+        </section>
     </main>
 
-    <footer id="footer">
-        <a href="tel:+79289434583" class="phone">+7 928 943-45-83</a>
-        <p>&copy; 2026 - Булат Архитектор. Все права защищены.</p>
+    <footer id="footer" class="site-footer">
+        <div class="footer-glass">
+            <div class="footer-brand">
+                <h2>Bulat. The architect.</h2>
+                <p>&copy; 2026 Bulat. The architect. Индивидуальное архитектурное проектирование.</p>
+            </div>
+            <div class="footer-contacts">
+                <a href="tel:+79289434583" class="footer-phone">+7 928 943-45-83</a>
+                <a href="https://www.instagram.com/bulat_architecture?gwpx=MTVjcWt6M3k3amV3Yw==" class="btn btn-glass" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+                        <circle cx="12" cy="12" r="4.2"/>
+                        <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+            </div>
+        </div>
     </footer>
-
     <script src="script.js"></script>
 </body>
 </html>
