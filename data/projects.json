@@ -1140,6 +1140,66 @@
         ],
         "closing": []
       }
+    },
+    {
+      "id": 13,
+      "title": "Дом 7.5 на 10 метров в классическом стиле",
+      "category": "classic",
+      "categoryLabel": "Классический",
+      "summary": "Тестовое предложение",
+      "specs": [
+        {
+          "label": "Стиль",
+          "value": "Классический"
+        },
+        {
+          "label": "Этажность",
+          "value": "2 этажа"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/images/project13/project13-1.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
+        {
+          "src": "assets/images/project13/project13-2.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
+        {
+          "src": "assets/images/project13/project13-3.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
+        {
+          "src": "assets/images/project13/project13-4.jpeg",
+          "width": 1600,
+          "height": 802
+        },
+        {
+          "src": "assets/images/project13/project13-5.jpeg",
+          "width": 1600,
+          "height": 802
+        },
+        {
+          "src": "assets/images/project13/project13-6.jpeg",
+          "width": 1600,
+          "height": 802
+        }
+      ],
+      "brief": {
+        "lead": "",
+        "sections": [
+          {
+            "title": "Первый этаж",
+            "note": "",
+            "items": []
+          }
+        ],
+        "closing": []
+      }
     }
   ]
 }
