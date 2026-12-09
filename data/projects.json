@@ -1208,6 +1208,41 @@
         ],
         "closing": []
       }
+    },
+    {
+      "id": 14,
+      "title": "Новый проект №14",
+      "category": "hitech",
+      "categoryLabel": "Хай-Тек",
+      "summary": "",
+      "specs": [
+        {
+          "label": "Стиль",
+          "value": "Хай-Тек"
+        },
+        {
+          "label": "Этажность",
+          "value": "2 этажа"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/images/project14/project14-1.jpeg",
+          "width": 1600,
+          "height": 894
+        }
+      ],
+      "brief": {
+        "lead": "",
+        "sections": [
+          {
+            "title": "Первый этаж",
+            "note": "",
+            "items": []
+          }
+        ],
+        "closing": []
+      }
     }
   ]
 }
