@@ -3,7 +3,8 @@
 
 import html
 import json
-import subprocess
+import re
+import struct
 from pathlib import Path
 from urllib.parse import quote
 
@@ -89,18 +90,100 @@ ARCH_BACKDROP = """<div class="arch-backdrop" aria-hidden="true">
     </div>"""
 
 
+def plural_ru(n: int, one: str, few: str, many: str) -> str:
+    n_abs = abs(int(n))
+    mod100 = n_abs % 100
+    mod10 = n_abs % 10
+    if 11 <= mod100 <= 14:
+        return many
+    if mod10 == 1:
+        return one
+    if 2 <= mod10 <= 4:
+        return few
+    return many
+
+
+def plural_frames(n: int) -> str:
+    return f"{n} {plural_ru(n, 'кадр', 'кадра', 'кадров')}"
+
+
 def wa_link(number: str, message: str) -> str:
     return f"https://wa.me/{number}?text={quote(message)}"
 
 
+def read_image_dims(file_path: Path) -> tuple[int, int]:
+    """Read image width and height from PNG, GIF, JPEG, or WebP headers without external deps."""
+    try:
+        with open(file_path, "rb") as f:
+            head = f.read(32)
+            if len(head) < 10:
+                return 1600, 900
+
+            # PNG
+            if head[:8] == b"\x89PNG\r\n\x1a\n" and len(head) >= 24:
+                return struct.unpack(">II", head[16:24])
+
+            # GIF
+            if head[:6] in (b"GIF87a", b"GIF89a"):
+                return struct.unpack("<HH", head[6:10])
+
+            # WebP
+            if head[:4] == b"RIFF" and head[8:12] == b"WEBP" and len(head) >= 30:
+                chunk = head[12:16]
+                if chunk == b"VP8X":
+                    w = 1 + int.from_bytes(head[24:27], "little")
+                    h = 1 + int.from_bytes(head[27:30], "little")
+                    return w, h
+                if chunk == b"VP8 " and len(head) >= 30:
+                    w = struct.unpack("<H", head[26:28])[0] & 0x3FFF
+                    h = struct.unpack("<H", head[28:30])[0] & 0x3FFF
+                    return w, h
+                if chunk == b"VP8L" and len(head) >= 25:
+                    b0, b1, b2, b3 = head[21:25]
+                    w = 1 + (b0 | ((b1 & 0x3F) << 8))
+                    h = 1 + (((b1 & 0xC0) >> 6) | (b2 << 2) | ((b3 & 0x0F) << 10))
+                    return w, h
+
+            # JPEG
+            if head[:2] == b"\xff\xd8":
+                f.seek(2)
+                while True:
+                    byte = f.read(1)
+                    if not byte:
+                        break
+                    while byte == b"\xff":
+                        marker = f.read(1)
+                        if not marker:
+                            return 1600, 900
+                        if marker != b"\xff":
+                            break
+                    else:
+                        continue
+                    m = marker[0]
+                    if m in (0xD8, 0xD9, 0x00) or (0xD0 <= m <= 0xD7):
+                        continue
+                    seg_len_bytes = f.read(2)
+                    if len(seg_len_bytes) < 2:
+                        break
+                    seg_len = struct.unpack(">H", seg_len_bytes)[0]
+                    if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                        sof = f.read(5)
+                        if len(sof) == 5:
+                            h, w = struct.unpack(">HH", sof[1:5])
+                            return w, h
+                        break
+                    if seg_len < 2:
+                        break
+                    f.seek(seg_len - 2, 1)
+    except OSError:
+        pass
+    return 1600, 900
+
+
 def resolve_dims(img: dict) -> tuple[int, int]:
-    if "width" in img and "height" in img:
+    if "width" in img and "height" in img and img["width"] and img["height"]:
         return int(img["width"]), int(img["height"])
-    file_path = ROOT / img["src"]
-    out = subprocess.check_output(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(file_path)], text=True)
-    w = int([line for line in out.splitlines() if "pixelWidth" in line][0].split()[-1])
-    h = int([line for line in out.splitlines() if "pixelHeight" in line][0].split()[-1])
-    return w, h
+    return read_image_dims(ROOT / img["src"])
 
 
 def header_html(site: dict, is_home: bool, wa_url: str) -> str:
@@ -164,13 +247,16 @@ def build_index(data: dict) -> None:
     categories = data["categories"]
     brand = html.escape(site["brand"])
     general_wa = wa_link(site["whatsappNumber"], "Здравствуйте! Хочу обсудить архитектурный проект.")
+    hero = site["heroImage"]
+    hw, hh = resolve_dims(hero)
 
     cards_html = []
     for p in projects:
         pid = p["id"]
-        cover = p["images"][0]
+        imgs = p.get("images") or []
+        cover = imgs[0] if imgs else hero
         w, h = resolve_dims(cover)
-        count = len(p["images"])
+        count = len(imgs)
         title = html.escape(p["title"])
         summary = html.escape(p["summary"])
         cards_html.append(f"""                <a href="project{pid}.html" class="card reveal" data-category="{html.escape(p['category'])}">
@@ -180,7 +266,7 @@ def build_index(data: dict) -> None:
                     <div class="card-body">
                         <div class="card-meta">
                             <span class="card-index">Проект №{pid:02d}</span>
-                            <span class="card-frames">{count} кадров</span>
+                            <span class="card-frames">{plural_frames(count)}</span>
                         </div>
                         <h3>{title}</h3>
                         <p class="card-summary">{summary}</p>
@@ -201,8 +287,8 @@ def build_index(data: dict) -> None:
                             <span class="filter-count">{cnt}</span>
                         </button>""")
 
-    hero = site["heroImage"]
-    hw, hh = resolve_dims(hero)
+    proj_count = len(projects)
+    proj_phrase = plural_ru(proj_count, "архитектурное решение", "архитектурных решения", "архитектурных решений")
 
     page = f"""<!DOCTYPE html>
 <html lang="ru">
@@ -250,7 +336,7 @@ def build_index(data: dict) -> None:
                 <div class="section-header">
                     <div>
                         <h2>Реализованные и концептуальные проекты</h2>
-                        <p class="section-lead">Двенадцать архитектурных решений: от компактных коттеджей с мансардой до многоуровневого апарт-отеля с чертежами и поэтажными планами.</p>
+                        <p class="section-lead">{proj_count} {proj_phrase}: от компактных коттеджей с мансардой до многоуровневого апарт-отеля с чертежами и поэтажными планами.</p>
                     </div>
                     <div class="filter-dock" role="group" aria-label="Фильтр проектов по типу">
 {chr(10).join(filter_buttons)}
@@ -273,8 +359,8 @@ def build_index(data: dict) -> None:
 
 
 def render_brief(brief: dict) -> str:
-    parts = [f'                <p class="brief-lead">{html.escape(brief["lead"])}</p>']
-    for sec in brief["sections"]:
+    parts = [f'                <p class="brief-lead">{html.escape(brief.get("lead", ""))}</p>']
+    for sec in brief.get("sections", []):
         parts.append('                <div class="brief-group">')
         parts.append(f'                    <h2>{html.escape(sec["title"])}</h2>')
         if sec.get("note"):
@@ -299,7 +385,7 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
     brand = html.escape(site["brand"])
     title = html.escape(p["title"])
     cat_label = html.escape(p["categoryLabel"])
-    imgs = p["images"]
+    imgs = p.get("images") or [site["heroImage"]]
     count = len(imgs)
     project_wa = wa_link(site["whatsappNumber"], f"Здравствуйте! Интересует Проект №{pid:02d}: {p['title']}")
 
@@ -319,7 +405,7 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
             f'<img src="{html.escape(img["src"])}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></button>'
         )
 
-    spec_rows = [{"label": "Проект", "value": f"№{pid:02d}"}, {"label": "Материалы", "value": f"{count} кадров"}] + p["specs"]
+    spec_rows = [{"label": "Проект", "value": f"№{pid:02d}"}, {"label": "Материалы", "value": plural_frames(count)}] + p.get("specs", [])
     specs_html = "\n".join(
         f'                    <div class="spec-row"><dt>{html.escape(row["label"])}</dt><dd>{html.escape(row["value"])}</dd></div>'
         for row in spec_rows
@@ -405,7 +491,7 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
 
             <div class="brief-layout">
                 <article class="brief-article">
-{render_brief(p["brief"])}
+{render_brief(p.get("brief", {}))}
                 </article>
 
                 <aside class="brief-aside" aria-label="Параметры проекта">
@@ -504,8 +590,15 @@ def main() -> None:
         data = json.load(f)
     build_index(data)
     projects = data["projects"]
+    expected = set()
     for idx, project in enumerate(projects):
         build_project_page(data["site"], projects, project, idx)
+        expected.add(f"project{project['id']}.html")
+
+    for path in ROOT.glob("project*.html"):
+        if re.fullmatch(r"project\d+\.html", path.name) and path.name not in expected:
+            path.unlink()
+
     print(f"Built index.html and {len(projects)} project pages from data/projects.json.")
 
 

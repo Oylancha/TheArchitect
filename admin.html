@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#eef2f7">
+    <meta name="color-scheme" content="light dark">
+    <title>Панель управления | Bulat. The architect.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="arch-backdrop" aria-hidden="true">
+        <div class="arch-figure arch-figure--cube">
+            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
+                <polygon points="120,24 206,72 206,168 120,216 34,168 34,72" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <path d="M120 24v96m0 0 86-48M120 120 34 72m86 48v96" vector-effect="non-scaling-stroke"/>
+                <polygon points="120,56 178,88 120,120 62,88" fill="var(--geo-fill-accent)" vector-effect="non-scaling-stroke"/>
+            </svg>
+        </div>
+        <div class="arch-figure arch-figure--compass">
+            <svg viewBox="0 0 260 260" fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="130" cy="130" r="104" vector-effect="non-scaling-stroke"/>
+                <circle cx="130" cy="130" r="64" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
+                <rect x="56" y="56" width="148" height="148" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <path d="M14 130h232M130 14v232" vector-effect="non-scaling-stroke"/>
+            </svg>
+        </div>
+        <div class="arch-figure arch-figure--plan">
+            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M36 36h168v72h-84v96H36z" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
+                <path d="M36 108h84m0-72v72m-42 42a42 42 0 0 1 42 42" vector-effect="non-scaling-stroke"/>
+                <path d="M22 26v20M12 36h20" vector-effect="non-scaling-stroke"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- View 1: Login Gate -->
+    <main id="auth-view" class="auth-view">
+        <section class="auth-card glass-surface" aria-labelledby="auth-heading">
+            <div class="auth-brand">
+                <svg class="wordmark-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5z"/>
+                    <path d="M12 2.5v9.5m0 0 8.5-4.8M12 12 3.5 7.2"/>
+                </svg>
+                <span>Bulat. The architect.</span>
+                <button id="auth-theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему" aria-pressed="false"></button>
+            </div>
+
+            <h1 id="auth-heading">Панель управления портфолио</h1>
+            <p class="auth-sub">Добавляйте проекты, загружайте чертежи и публикуйте обновления прямо на сайт через GitHub.</p>
+
+            <form id="auth-form" class="auth-form" novalidate>
+                <div class="field-group">
+                    <label for="token-input">GitHub токен доступа</label>
+                    <div class="input-with-btn">
+                        <input id="token-input" type="password" autocomplete="current-password" placeholder="github_pat_..." required>
+                        <button id="toggle-token-vis" type="button" class="icon-btn icon-btn--sm" aria-label="Показать или скрыть токен">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <details class="auth-details">
+                    <summary>Настройки репозитория</summary>
+                    <div class="auth-repo-grid">
+                        <div class="field-group">
+                            <label for="repo-owner">Владелец (Owner)</label>
+                            <input id="repo-owner" type="text" value="Oylancha" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="repo-name">Репозиторий</label>
+                            <input id="repo-name" type="text" value="oylancha.github.io" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="repo-branch">Ветка</label>
+                            <input id="repo-branch" type="text" value="main" required>
+                        </div>
+                    </div>
+                </details>
+
+                <div id="auth-error" class="alert alert--error" role="alert" hidden></div>
+
+                <div class="auth-actions">
+                    <button id="login-btn" type="submit" class="btn btn-primary">Войти через GitHub</button>
+                    <button id="local-preview-btn" type="button" class="btn btn-glass">Открыть локальный предпросмотр (без GitHub)</button>
+                </div>
+            </form>
+
+            <details class="auth-details auth-guide">
+                <summary>Как создать токен GitHub за 1 минуту</summary>
+                <ol class="guide-steps">
+                    <li>Откройте <strong>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+                    <li>Нажмите <strong>Generate new token</strong> и выберите срок действия (например, 1 год).</li>
+                    <li>В разделе <strong>Repository access</strong> выберите <strong>Only select repositories</strong> → <code>oylancha.github.io</code>.</li>
+                    <li>Откройте <strong>Repository permissions</strong> и поставьте <strong>Contents: Read and write</strong>.</li>
+                    <li>Скопируйте токен и вставьте его в поле выше — браузер сохранит его только на этом устройстве.</li>
+                </ol>
+            </details>
+        </section>
+    </main>
+
+    <!-- View 2: Main Admin Workspace -->
+    <div id="app-view" class="app-view" hidden>
+        <header class="admin-header">
+            <div class="admin-toolbar glass-surface">
+                <div class="toolbar-left">
+                    <div class="toolbar-brand">
+                        <svg class="wordmark-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5z"/>
+                            <path d="M12 2.5v9.5m0 0 8.5-4.8M12 12 3.5 7.2"/>
+                        </svg>
+                        <span class="toolbar-brand-name">Bulat. The architect.</span>
+                    </div>
+                    <span id="mode-badge" class="status-pill status-pill--neutral">GitHub</span>
+                    <div class="tab-switch" role="tablist" aria-label="Разделы панели">
+                        <button id="tab-projects" type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="projects-panel">
+                            <span>Проекты</span>
+                            <span id="projects-count-badge" class="filter-count">0</span>
+                        </button>
+                        <button id="tab-settings" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="settings-panel">
+                            <span>Настройки сайта</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar-right">
+                    <span id="dirty-badge" class="status-pill status-pill--synced">Синхронизировано</span>
+                    <button id="publish-btn" type="button" class="btn btn-primary btn--sm">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 19V5m0 0-5 5m5-5 5 5"/>
+                        </svg>
+                        <span>Опубликовать на сайт</span>
+                    </button>
+                    <button id="reload-btn" type="button" class="btn btn-glass btn--sm" title="Перезагрузить данные из репозитория">
+                        <span>Обновить</span>
+                    </button>
+                    <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn--sm">
+                        <span>Открыть сайт</span>
+                    </a>
+                    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему" aria-pressed="false"></button>
+                    <button id="logout-btn" type="button" class="btn btn-glass btn--sm">
+                        <span>Выйти</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="publish-banner" class="publish-banner glass-surface" role="status" aria-live="polite" hidden></div>
+        </header>
+
+        <main class="admin-main">
+            <!-- Projects Panel -->
+            <section id="projects-panel" class="projects-workspace" role="tabpanel" aria-labelledby="tab-projects">
+                <aside class="admin-sidebar glass-surface" aria-label="Список проектов">
+                    <div class="sidebar-top">
+                        <button id="add-project-btn" type="button" class="btn btn-primary btn--full">+ Новый проект</button>
+                        <input id="project-search" type="search" placeholder="Поиск по названию или №" aria-label="Поиск проектов">
+                        <div id="admin-filter-pills" class="sidebar-filters" role="group" aria-label="Фильтр по категории"></div>
+                    </div>
+                    <div id="project-list" class="project-list"></div>
+                </aside>
+
+                <div id="project-editor" class="project-editor">
+                    <div id="editor-empty" class="editor-card glass-surface editor-empty" hidden>
+                        <h2>Выберите проект или создайте новый</h2>
+                        <p>Нажмите на любой проект в списке слева или создайте новую карточку.</p>
+                    </div>
+
+                    <div id="editor-content" class="editor-stack">
+                        <div class="editor-header glass-surface">
+                            <div class="editor-header-left">
+                                <span id="editor-project-badge" class="meta-pill meta-pill--mono">Проект №01</span>
+                                <span id="editor-project-state" class="status-pill status-pill--neutral" hidden>Изменён</span>
+                            </div>
+                            <div class="editor-header-actions">
+                                <button id="revert-project-btn" type="button" class="btn btn-glass btn--sm" hidden>Отменить правки</button>
+                                <button id="duplicate-project-btn" type="button" class="btn btn-glass btn--sm">Дублировать</button>
+                                <button id="delete-project-btn" type="button" class="btn btn-danger btn--sm">Удалить проект</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 1: Basic Info -->
+                        <section class="editor-card glass-surface" aria-labelledby="card-basic-title">
+                            <h2 id="card-basic-title">Основная информация</h2>
+                            <div class="form-grid">
+                                <div class="field-group field-group--sm">
+                                    <label for="field-id">Номер проекта (URL)</label>
+                                    <input id="field-id" type="number" min="1" step="1" required>
+                                    <span id="field-id-hint" class="field-hint">Страница: project1.html</span>
+                                </div>
+                                <div class="field-group field-group--grow">
+                                    <label for="field-title">Название проекта</label>
+                                    <input id="field-title" type="text" placeholder="Например: Современная вилла с террасой" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="field-group">
+                                    <label for="field-category">Категория (фильтр на главной)</label>
+                                    <select id="field-category"></select>
+                                </div>
+                                <div class="field-group">
+                                    <label for="field-category-label">Подпись категории на странице</label>
+                                    <input id="field-category-label" type="text" list="category-label-presets" placeholder="Например: Хай-Тек">
+                                    <datalist id="category-label-presets">
+                                        <option value="Хай-Тек"></option>
+                                        <option value="Классика"></option>
+                                        <option value="Мансарда и усадьбы"></option>
+                                        <option value="Коммерция"></option>
+                                        <option value="Вилла"></option>
+                                        <option value="Коттедж"></option>
+                                    </datalist>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="label-row">
+                                    <label for="field-summary">Краткое описание для карточки на главной</label>
+                                    <span id="summary-char-count" class="char-count">0 симв.</span>
+                                </div>
+                                <textarea id="field-summary" rows="2" placeholder="1–2 предложения о ключевых особенностях дома"></textarea>
+                            </div>
+                        </section>
+
+                        <!-- Card 2: Specs -->
+                        <section class="editor-card glass-surface" aria-labelledby="card-specs-title">
+                            <div class="card-head-row">
+                                <h2 id="card-specs-title">Спецификация проекта</h2>
+                                <button id="add-spec-btn" type="button" class="btn btn-glass btn--sm">+ Добавить параметр</button>
+                            </div>
+                            <div id="spec-presets" class="preset-chips" aria-label="Быстрая вставка параметров"></div>
+                            <div id="specs-list" class="dynamic-list"></div>
+                        </section>
+
+                        <!-- Card 3: Images & Blueprints -->
+                        <section class="editor-card glass-surface" aria-labelledby="card-images-title">
+                            <div class="card-head-row">
+                                <h2 id="card-images-title">Фотографии и чертежи</h2>
+                                <label class="compress-option">
+                                    <input id="compress-toggle" type="checkbox" checked>
+                                    <span>Оптимизировать фото (до 2400px, JPEG 88%)</span>
+                                </label>
+                            </div>
+                            <p class="field-hint">Снимите галочку, если загружаете детальный чертёж с мелким текстом и хотите сохранить исходное разрешение.</p>
+
+                            <div id="image-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Загрузить фотографии или чертежи">
+                                <input id="image-file-input" type="file" accept="image/*" multiple hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <span>Перетащите фото или чертежи сюда или нажмите для выбора</span>
+                            </div>
+
+                            <div id="images-grid" class="images-grid"></div>
+                        </section>
+
+                        <!-- Card 4: Detailed Brief -->
+                        <section class="editor-card glass-surface" aria-labelledby="card-brief-title">
+                            <div class="card-head-row">
+                                <h2 id="card-brief-title">Подробное описание и планировка</h2>
+                                <div class="quick-section-btns">
+                                    <button type="button" class="btn btn-glass btn--sm" data-add-section="Первый этаж">+ Первый этаж</button>
+                                    <button type="button" class="btn btn-glass btn--sm" data-add-section="Второй этаж">+ Второй этаж</button>
+                                    <button type="button" class="btn btn-glass btn--sm" data-add-section="Ключевые преимущества">+ Преимущества</button>
+                                    <button type="button" class="btn btn-glass btn--sm" data-add-section="">+ Пустой раздел</button>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="field-brief-lead">Вводный абзац</label>
+                                <textarea id="field-brief-lead" rows="4" placeholder="Общая концепция дома, фасады, материалы и архитектура"></textarea>
+                            </div>
+
+                            <div id="sections-list" class="sections-stack"></div>
+
+                            <div class="closing-wrap">
+                                <div class="card-head-row">
+                                    <h3>Заключительные абзацы</h3>
+                                    <button id="add-closing-btn" type="button" class="btn btn-glass btn--sm">+ Добавить заключительный абзац</button>
+                                </div>
+                                <div id="closing-list" class="dynamic-list"></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Site Settings Panel -->
+            <section id="settings-panel" class="settings-workspace" role="tabpanel" aria-labelledby="tab-settings" hidden>
+                <div class="settings-grid">
+                    <section class="editor-card glass-surface" aria-labelledby="settings-contacts-title">
+                        <h2 id="settings-contacts-title">Контакты и бренд</h2>
+                        <div class="form-grid">
+                            <div class="field-group">
+                                <label for="setting-brand">Название студии</label>
+                                <input id="setting-brand" type="text">
+                            </div>
+                            <div class="field-group">
+                                <label for="setting-phone">Телефон (отображение)</label>
+                                <input id="setting-phone" type="tel">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field-group">
+                                <label for="setting-whatsapp">Номер WhatsApp (только цифры)</label>
+                                <input id="setting-whatsapp" type="text" inputmode="numeric">
+                            </div>
+                            <div class="field-group">
+                                <label for="setting-instagram">Ссылка Instagram</label>
+                                <input id="setting-instagram" type="url">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="editor-card glass-surface" aria-labelledby="settings-hero-title">
+                        <h2 id="settings-hero-title">Главное фото обложки</h2>
+                        <div class="hero-setting-row">
+                            <div class="hero-thumb-wrap">
+                                <img id="hero-preview-img" src="assets/images/hero/main.jpg" alt="Обложка главной страницы">
+                            </div>
+                            <div class="hero-setting-fields">
+                                <div class="field-group">
+                                    <label for="hero-alt-input">Описание фото (alt)</label>
+                                    <input id="hero-alt-input" type="text">
+                                </div>
+                                <div class="hero-upload-actions">
+                                    <input id="hero-file-input" type="file" accept="image/*" hidden>
+                                    <button id="hero-upload-btn" type="button" class="btn btn-glass btn--sm">Заменить главное фото</button>
+                                    <span id="hero-dims-label" class="field-hint"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="editor-card glass-surface" aria-labelledby="settings-cats-title">
+                        <div class="card-head-row">
+                            <h2 id="settings-cats-title">Категории фильтра на главной</h2>
+                            <button id="add-category-btn" type="button" class="btn btn-glass btn--sm">+ Добавить категорию</button>
+                        </div>
+                        <p class="field-hint">Категория «Все» обязательна и служит для сброса фильтра. Для новых категорий используйте латинский идентификатор.</p>
+                        <div id="categories-list" class="dynamic-list"></div>
+                    </section>
+
+                    <section class="editor-card glass-surface" aria-labelledby="settings-backup-title">
+                        <h2 id="settings-backup-title">Резервная копия базы проектов</h2>
+                        <p class="field-hint">Вы можете сохранить копию всех текстов и структуры в файл или восстановить её из сохранённого <code>projects.json</code>.</p>
+                        <div class="backup-actions">
+                            <button id="export-json-btn" type="button" class="btn btn-glass">Скачать projects.json</button>
+                            <input id="import-json-input" type="file" accept=".json,application/json" hidden>
+                            <button id="import-json-btn" type="button" class="btn btn-glass">Загрузить projects.json</button>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="admin-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="confirm-title">
+        <div class="admin-modal-card glass-surface">
+            <h2 id="confirm-title">Подтвердите действие</h2>
+            <p id="confirm-message"></p>
+            <div class="admin-modal-actions">
+                <button id="confirm-cancel-btn" type="button" class="btn btn-glass">Отмена</button>
+                <button id="confirm-ok-btn" type="button" class="btn btn-danger">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Quick Preview Modal -->
+    <div id="img-preview-modal" class="admin-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Предпросмотр изображения">
+        <div class="img-preview-card glass-surface">
+            <div class="img-preview-top">
+                <span id="img-preview-meta" class="meta-pill meta-pill--mono"></span>
+                <button id="img-preview-close" type="button" class="btn btn-glass btn--sm">Закрыть</button>
+            </div>
+            <img id="img-preview-el" src="" alt="Предпросмотр">
+        </div>
+    </div>
+
+    <script src="assets/js/site-builder.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
