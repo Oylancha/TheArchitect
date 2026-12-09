@@ -1155,6 +1155,10 @@
         {
           "label": "Этажность",
           "value": "2 этажа"
+        },
+        {
+          "label": "Общая площадь",
+          "value": ""
         }
       ],
       "images": [
@@ -1175,27 +1179,31 @@
         },
         {
           "src": "assets/images/project13/project13-4.jpeg",
-          "width": 1600,
-          "height": 802
-        },
-        {
-          "src": "assets/images/project13/project13-5.jpeg",
-          "width": 1600,
-          "height": 802
-        },
-        {
-          "src": "assets/images/project13/project13-6.jpeg",
-          "width": 1600,
-          "height": 802
+          "width": 1280,
+          "height": 632
         }
       ],
       "brief": {
-        "lead": "",
+        "lead": "тест 1",
         "sections": [
           {
             "title": "Первый этаж",
             "note": "",
             "items": []
+          },
+          {
+            "title": "Первый этаж",
+            "note": "",
+            "items": [
+              ""
+            ]
+          },
+          {
+            "title": "Второй этаж",
+            "note": "",
+            "items": [
+              ""
+            ]
           }
         ],
         "closing": []
