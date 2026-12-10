@@ -1,39 +1,46 @@
 (() => {
   'use strict';
 
-  const SUN_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-  const MOON_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function initHeroScrollFade() {
+    const hero = document.querySelector('.hero');
+    const heroMedia = hero ? hero.querySelector('.hero-media') : null;
+    const heroInner = hero ? hero.querySelector('.hero-inner') : null;
+    if (!hero || !heroMedia || !heroInner) return;
 
-  function initTheme() {
-    const toggle = document.getElementById('theme-toggle');
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rafId = 0;
 
-    const applyTheme = (theme) => {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (metaTheme) {
-        metaTheme.setAttribute('content', theme === 'dark' ? '#0b0f15' : '#eef2f7');
-      }
-      if (toggle) {
-        const isDark = theme === 'dark';
-        toggle.innerHTML = isDark ? SUN_ICON : MOON_ICON;
-        toggle.setAttribute('aria-pressed', String(isDark));
-        toggle.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    const update = () => {
+      rafId = 0;
+      const height = Math.max(280, hero.offsetHeight);
+      const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      const textFade = Math.max(0, Math.min(1, 1 - y / (height * 0.56)));
+      const mediaFade = Math.max(0, Math.min(1, 1 - Math.max(0, y - height * 0.08) / (height * 0.72)));
+
+      heroInner.style.opacity = textFade.toFixed(3);
+      heroInner.style.pointerEvents = textFade < 0.12 ? 'none' : '';
+      heroMedia.style.opacity = mediaFade.toFixed(3);
+
+      if (!reduceMotion) {
+        const shift = Math.min(36, (y / height) * 44);
+        const scale = 1 + Math.min(0.035, (y / height) * 0.045);
+        heroInner.style.transform = `translate3d(0, ${-shift.toFixed(1)}px, 0)`;
+        heroMedia.style.transform = `scale(${scale.toFixed(4)})`;
+      } else {
+        heroInner.style.transform = '';
+        heroMedia.style.transform = '';
       }
     };
 
-    const stored = localStorage.getItem('theme');
-    applyTheme(stored || (prefersDark.matches ? 'dark' : 'light'));
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
 
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('theme', next);
-        applyTheme(next);
-      });
-    }
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
   }
 
   function initReveals() {
@@ -165,6 +172,7 @@
       return `bulat-project-${projectNum}-${base}`;
     };
 
+    const filmstrip = document.querySelector('.filmstrip');
     const syncUI = () => {
       slides.forEach((slide, i) => {
         slide.classList.toggle('active', i === currentIndex);
@@ -172,8 +180,9 @@
       thumbs.forEach((thumb, i) => {
         const active = i === currentIndex;
         thumb.setAttribute('aria-current', String(active));
-        if (active) {
-          thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        if (active && filmstrip) {
+          const targetLeft = thumb.offsetLeft - (filmstrip.clientWidth - thumb.offsetWidth) / 2;
+          filmstrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
         }
       });
       const countLabel = `${currentIndex + 1} / ${slides.length}`;
@@ -531,7 +540,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
+    initHeroScrollFade();
     initReveals();
     initFilters();
     initProjectViewer();

@@ -25,7 +25,7 @@
     auth: {
       token: '',
       owner: 'Oylancha',
-      repo: 'oylancha.github.io',
+      repo: 'TheArchitect',
       branch: 'main',
     },
     data: null,
@@ -1344,12 +1344,17 @@
       markDirty();
       renderAll();
 
+      const liveUrl =
+        repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
+          ? `https://${owner.toLowerCase()}.github.io/`
+          : `https://${owner.toLowerCase()}.github.io/${encodeURIComponent(repo)}/`;
+
       showBanner(
         'Изменения опубликованы в GitHub. Сайт обновится автоматически в течение 30–60 секунд.',
         'success',
         [
           { label: 'Открыть коммит', href: `https://github.com/${owner}/${repo}/commit/${newCommit.sha}` },
-          { label: 'Открыть живой сайт', href: `https://${owner.toLowerCase()}.github.io/` },
+          { label: 'Открыть живой сайт', href: liveUrl },
         ]
       );
     } catch (err) {
@@ -1408,7 +1413,7 @@
 
       const token = $('token-input').value.trim();
       const owner = $('repo-owner').value.trim() || 'Oylancha';
-      const repo = $('repo-name').value.trim() || 'oylancha.github.io';
+      const repo = $('repo-name').value.trim() || 'TheArchitect';
       const branch = $('repo-branch').value.trim() || 'main';
 
       if (!token) {
@@ -1896,7 +1901,7 @@
           state.auth = {
             token: saved.token,
             owner: saved.owner || 'Oylancha',
-            repo: saved.repo || 'oylancha.github.io',
+            repo: saved.repo || 'TheArchitect',
             branch: saved.branch || 'main',
           };
           $('token-input').value = state.auth.token;

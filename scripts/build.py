@@ -15,31 +15,12 @@ FONT_LINKS = """<link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">"""
 
-THEME_HEAD_SCRIPT = """<script>
+JS_HEAD_SCRIPT = """<script>
         document.documentElement.classList.add('js');
-        (function () {
-            try {
-                var saved = localStorage.getItem('theme');
-                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-            } catch (e) {}
-        })();
     </script>"""
 
-WORDMARK_SVG = """<svg class="wordmark-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5z"/>
-                        <path d="M12 2.5v9.5m0 0 8.5-4.8M12 12 3.5 7.2"/>
-                    </svg>"""
-
-WHATSAPP_SVG = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/>
-                        <path d="M9.5 9.2c.2-.4.5-.5.8-.5h.5c.2 0 .5.1.6.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.1-.1.3 0 .5a6.6 6.6 0 0 0 2.7 2.7c.2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.4.4.6v.5c0 .3-.1.6-.5.8-.6.3-1.7.5-3.2-.1a10.5 10.5 0 0 1-4.8-4.8c-.6-1.5-.4-2.6-.1-3.2z"/>
-                    </svg>"""
-
-INSTAGRAM_SVG = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
-                        <circle cx="12" cy="12" r="4.2"/>
-                        <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/>
+WHATSAPP_SVG = """<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.04 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12.04 2m0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3 .79.8-2.92-.2-.31A8.2 8.2 0 1 1 12.04 20.2m4.5-6.14c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.97-.29.19-.54.06a6.73 6.73 0 0 1-1.98-1.22 7.45 7.45 0 0 1-1.37-1.71c-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.16-.25.25-.41.04-.31-.02-.43c-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31 2.75 2.75 0 0 0-.86 2.04c0 1.2.87 2.36 1 2.52s1.71 2.61 4.14 3.66c.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.46-.6 1.67-1.17s.21-1.07.15-1.17-.22-.16-.47-.28Z"/>
                     </svg>"""
 
 ARROW_RIGHT_SVG = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -49,45 +30,6 @@ ARROW_RIGHT_SVG = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 ARROW_LEFT_SVG = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 12H5m6-6-6 6 6 6"/>
                     </svg>"""
-
-ARCH_BACKDROP = """<div class="arch-backdrop" aria-hidden="true">
-        <div class="arch-figure arch-figure--cube">
-            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
-                <polygon points="120,24 206,72 206,168 120,216 34,168 34,72" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
-                <path d="M120 24v96m0 0 86-48M120 120 34 72m86 48v96" vector-effect="non-scaling-stroke"/>
-                <polygon points="120,56 178,88 120,120 62,88" fill="var(--geo-fill-accent)" vector-effect="non-scaling-stroke"/>
-            </svg>
-        </div>
-        <div class="arch-figure arch-figure--compass">
-            <svg viewBox="0 0 260 260" fill="none" stroke="currentColor" stroke-width="1">
-                <circle cx="130" cy="130" r="104" vector-effect="non-scaling-stroke"/>
-                <circle cx="130" cy="130" r="64" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
-                <rect x="56" y="56" width="148" height="148" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
-                <path d="M14 130h232M130 14v232" vector-effect="non-scaling-stroke"/>
-            </svg>
-        </div>
-        <div class="arch-figure arch-figure--truss">
-            <svg viewBox="0 0 280 180" fill="none" stroke="currentColor" stroke-width="1">
-                <polygon points="20,148 140,28 260,148" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
-                <path d="M140 28v120M80 88v60M200 88v60M80 88l60 60M200 88l-60 60" vector-effect="non-scaling-stroke"/>
-                <line x1="8" y1="148" x2="272" y2="148" vector-effect="non-scaling-stroke"/>
-            </svg>
-        </div>
-        <div class="arch-figure arch-figure--plan">
-            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
-                <path d="M36 36h168v72h-84v96H36z" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
-                <path d="M36 108h84m0-72v72m-42 42a42 42 0 0 1 42 42" vector-effect="non-scaling-stroke"/>
-                <path d="M22 26v20M12 36h20" vector-effect="non-scaling-stroke"/>
-            </svg>
-        </div>
-        <div class="arch-figure arch-figure--cantilever">
-            <svg viewBox="0 0 220 140" fill="none" stroke="currentColor" stroke-width="1">
-                <rect x="18" y="34" width="184" height="30" fill="var(--geo-fill-accent)" vector-effect="non-scaling-stroke"/>
-                <rect x="44" y="64" width="96" height="54" fill="var(--geo-fill)" vector-effect="non-scaling-stroke"/>
-                <line x1="12" y1="118" x2="208" y2="118" vector-effect="non-scaling-stroke"/>
-            </svg>
-        </div>
-    </div>"""
 
 
 def plural_ru(n: int, one: str, few: str, many: str) -> str:
@@ -108,50 +50,41 @@ def plural_frames(n: int) -> str:
 
 
 def wa_link(number: str, message: str) -> str:
-    return f"https://wa.me/{number}?text={quote(message)}"
+    return f"https://wa.me/{number}?text={quote(message, safe='')}"
 
 
-def read_image_dims(file_path: Path) -> tuple[int, int]:
-    """Read image width and height from PNG, GIF, JPEG, or WebP headers without external deps."""
+def read_image_dims(path: Path) -> tuple[int, int]:
+    """Read width and height from JPEG/PNG/WebP/GIF headers using pure stdlib."""
     try:
-        with open(file_path, "rb") as f:
+        with open(path, "rb") as f:
             head = f.read(32)
-            if len(head) < 10:
-                return 1600, 900
-
-            # PNG
             if head[:8] == b"\x89PNG\r\n\x1a\n" and len(head) >= 24:
-                return struct.unpack(">II", head[16:24])
-
-            # GIF
+                w, h = struct.unpack(">II", head[16:24])
+                return w, h
             if head[:6] in (b"GIF87a", b"GIF89a"):
-                return struct.unpack("<HH", head[6:10])
-
-            # WebP
-            if head[:4] == b"RIFF" and head[8:12] == b"WEBP" and len(head) >= 30:
+                w, h = struct.unpack("<HH", head[6:10])
+                return w, h
+            if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
                 chunk = head[12:16]
-                if chunk == b"VP8X":
+                if chunk == b"VP8X" and len(head) >= 30:
                     w = 1 + int.from_bytes(head[24:27], "little")
                     h = 1 + int.from_bytes(head[27:30], "little")
                     return w, h
-                if chunk == b"VP8 " and len(head) >= 30:
-                    w = struct.unpack("<H", head[26:28])[0] & 0x3FFF
-                    h = struct.unpack("<H", head[28:30])[0] & 0x3FFF
-                    return w, h
                 if chunk == b"VP8L" and len(head) >= 25:
                     b0, b1, b2, b3 = head[21:25]
-                    w = 1 + (b0 | ((b1 & 0x3F) << 8))
-                    h = 1 + (((b1 & 0xC0) >> 6) | (b2 << 2) | ((b3 & 0x0F) << 10))
+                    w = 1 + (((b1 & 0x3F) << 8) | b0)
+                    h = 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6))
                     return w, h
-
-            # JPEG
+                if chunk == b"VP8 " and len(head) >= 30:
+                    w, h = struct.unpack("<HH", head[26:30])
+                    return w & 0x3FFF, h & 0x3FFF
             if head[:2] == b"\xff\xd8":
                 f.seek(2)
                 while True:
-                    byte = f.read(1)
-                    if not byte:
+                    marker = f.read(1)
+                    if not marker:
                         break
-                    while byte == b"\xff":
+                    while marker == b"\xff":
                         marker = f.read(1)
                         if not marker:
                             return 1600, 900
@@ -191,25 +124,13 @@ def header_html(site: dict, is_home: bool, wa_url: str) -> str:
     projects_href = "#projects" if is_home else "index.html#projects"
     instagram_url = html.escape(site["instagramUrl"])
     return f"""    <header class="site-header">
-        <nav class="nav-capsule" aria-label="Основная навигация">
-            <a href="index.html" class="wordmark" aria-label="{brand} На главную">
-                {WORDMARK_SVG}
-                <span>{brand}</span>
-            </a>
+        <nav class="nav-bar" aria-label="Основная навигация">
+            <a href="index.html" class="wordmark" aria-label="{brand} На главную">{brand}</a>
             <div class="nav-actions">
                 <a href="{projects_href}" class="nav-link">Проекты</a>
-                <a href="{html.escape(wa_url)}" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp {brand}">
-                    {WHATSAPP_SVG}
-                    <span class="nav-link-label">WhatsApp</span>
-                </a>
-                <a href="{instagram_url}" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram {brand}">
-                    {INSTAGRAM_SVG}
-                    <span class="nav-link-label">Instagram</span>
-                </a>
+                <a href="{html.escape(wa_url)}" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp {brand}">WhatsApp</a>
+                <a href="{instagram_url}" class="nav-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram {brand}">Instagram</a>
                 <a href="#footer" class="nav-link">Контакты</a>
-                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему" aria-pressed="false">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
             </div>
         </nav>
     </header>"""
@@ -221,21 +142,15 @@ def footer_html(site: dict, wa_url: str) -> str:
     phone_href = html.escape(site["phoneHref"])
     instagram_url = html.escape(site["instagramUrl"])
     return f"""    <footer id="footer" class="site-footer">
-        <div class="footer-glass">
+        <div class="footer-inner">
             <div class="footer-brand">
                 <h2>{brand}</h2>
                 <p>&copy; 2026 {brand} Индивидуальное архитектурное проектирование.</p>
             </div>
             <div class="footer-contacts">
                 <a href="{phone_href}" class="footer-phone">{phone}</a>
-                <a href="{html.escape(wa_url)}" class="btn btn-glass" target="_blank" rel="noopener noreferrer">
-                    {WHATSAPP_SVG}
-                    <span>WhatsApp</span>
-                </a>
-                <a href="{instagram_url}" class="btn btn-glass" target="_blank" rel="noopener noreferrer">
-                    {INSTAGRAM_SVG}
-                    <span>Instagram</span>
-                </a>
+                <a href="{html.escape(wa_url)}" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="{instagram_url}" class="footer-link" target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
         </div>
     </footer>"""
@@ -256,20 +171,13 @@ def build_index(data: dict) -> None:
         imgs = p.get("images") or []
         cover = imgs[0] if imgs else hero
         w, h = resolve_dims(cover)
-        count = len(imgs)
         title = html.escape(p["title"])
-        summary = html.escape(p["summary"])
         cards_html.append(f"""                <a href="project{pid}.html" class="card reveal" data-category="{html.escape(p['category'])}">
                     <div class="card-media">
                         <img src="{html.escape(cover['src'])}" width="{w}" height="{h}" alt="{title}" loading="lazy" decoding="async">
                     </div>
-                    <div class="card-body">
-                        <div class="card-meta">
-                            <span class="card-index">Проект №{pid:02d}</span>
-                            <span class="card-frames">{plural_frames(count)}</span>
-                        </div>
+                    <div class="card-caption">
                         <h3>{title}</h3>
-                        <p class="card-summary">{summary}</p>
                         <span class="card-action">
                             <span>Смотреть проект</span>
                             {ARROW_RIGHT_SVG}
@@ -295,16 +203,15 @@ def build_index(data: dict) -> None:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#eef2f7">
-    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light">
     <title>{brand} | Архитектурное портфолио</title>
     <meta name="description" content="Индивидуальное проектирование частных домов, вилл и коммерческих зданий. Архитектурное портфолио {brand}">
     {FONT_LINKS}
-    {THEME_HEAD_SCRIPT}
+    {JS_HEAD_SCRIPT}
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    {ARCH_BACKDROP}
 {header_html(site, is_home=True, wa_url=general_wa)}
 
     <main>
@@ -314,11 +221,11 @@ def build_index(data: dict) -> None:
                 <div class="hero-scrim" aria-hidden="true"></div>
             </div>
             <div class="container hero-inner">
-                <div class="hero-glass-sheet">
+                <div class="hero-copy">
                     <h1>Архитектура, выверенная до линии</h1>
                     <p>Индивидуальное проектирование частных домов, загородных резиденций и коммерческих объектов. Планировки, фасады и авторский надзор от {brand}</p>
                     <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">
+                        <a href="#projects" class="btn btn-hero-solid">
                             <span>Смотреть проекты</span>
                             {ARROW_RIGHT_SVG}
                         </a>
@@ -335,8 +242,8 @@ def build_index(data: dict) -> None:
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <h2>Реализованные и концептуальные проекты</h2>
-                        <p class="section-lead">{proj_count} {proj_phrase}: от компактных коттеджей с мансардой до многоуровневого апарт-отеля с чертежами и поэтажными планами.</p>
+                        <h2>Проекты</h2>
+                        <p class="section-lead">{proj_count} {proj_phrase}: частные дома, усадьбы и коммерческие здания с планировками и фасадами.</p>
                     </div>
                     <div class="filter-dock" role="group" aria-label="Фильтр проектов по типу">
 {chr(10).join(filter_buttons)}
@@ -419,16 +326,15 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#eef2f7">
-    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light">
     <title>Проект №{pid} | {brand}</title>
     <meta name="description" content="{title}: проект №{pid} в портфолио {brand}">
     {FONT_LINKS}
-    {THEME_HEAD_SCRIPT}
+    {JS_HEAD_SCRIPT}
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    {ARCH_BACKDROP}
 {header_html(site, is_home=False, wa_url=project_wa)}
 
     <main class="project-main">
@@ -438,9 +344,10 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
                     {ARROW_LEFT_SVG}
                     <span>Назад к проектам</span>
                 </a>
-                <div class="project-tag-group">
-                    <span class="meta-pill meta-pill--mono">Проект №{pid:02d}</span>
-                    <span class="meta-pill">{cat_label}</span>
+                <div class="project-meta-line">
+                    <span>Проект №{pid:02d}</span>
+                    <span>&middot;</span>
+                    <span>{cat_label}</span>
                 </div>
             </div>
 
@@ -450,24 +357,10 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
 
             <section class="viewer-shell" aria-label="Галерея проекта и поэтажных планов">
                 <div class="stage-viewport">
-                    <div class="stage-hud-top">
-                        <span id="stage-counter" class="stage-counter">1 / {count}</span>
-                        <div class="stage-actions">
-                            <button id="stage-download" type="button" class="hud-btn" aria-label="Скачать текущее изображение (клавиша E)">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-                                <span class="hud-btn-label">Скачать</span>
-                            </button>
-                            <button id="stage-expand" type="button" class="hud-btn" aria-label="Открыть просмотр с зумом (клавиша F)">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                                <span class="hud-btn-label">Зум и экран</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <button type="button" class="stage-arrow stage-arrow--prev" onclick="changeSlide(-1)" aria-label="Предыдущее изображение (клавиша A)">
+                    <button type="button" class="stage-arrow stage-arrow--prev" onclick="changeSlide(-1)" aria-label="Предыдущее изображение">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
                     </button>
-                    <button type="button" class="stage-arrow stage-arrow--next" onclick="changeSlide(1)" aria-label="Следующее изображение (клавиша D)">
+                    <button type="button" class="stage-arrow stage-arrow--next" onclick="changeSlide(1)" aria-label="Следующее изображение">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                     </button>
 
@@ -476,15 +369,23 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
                     </div>
                 </div>
 
+                <div class="stage-toolbar">
+                    <span id="stage-counter" class="stage-counter">1 / {count}</span>
+                    <div class="stage-actions">
+                        <button id="stage-download" type="button" class="hud-btn" aria-label="Скачать текущее изображение">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                            <span class="hud-btn-label">Скачать</span>
+                        </button>
+                        <button id="stage-expand" type="button" class="hud-btn" aria-label="Открыть просмотр с зумом">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            <span class="hud-btn-label">На весь экран</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="filmstrip-row">
                     <div class="filmstrip" role="region" aria-label="Лента кадров">
 {chr(10).join(thumbs_html)}
-                    </div>
-                    <div class="shortcut-hints" aria-label="Быстрые клавиши просмотра">
-                        <span class="hint-item"><kbd class="keycap">A</kbd><kbd class="keycap">D</kbd><span>кадры</span></span>
-                        <span class="hint-item"><kbd class="keycap">W</kbd><kbd class="keycap">S</kbd><span>зум</span></span>
-                        <span class="hint-item"><kbd class="keycap">F</kbd><span>экран</span></span>
-                        <span class="hint-item"><kbd class="keycap">E</kbd><span>скачать</span></span>
                     </div>
                 </div>
             </section>
@@ -504,11 +405,10 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
                             {WHATSAPP_SVG}
                             <span>Обсудить в WhatsApp</span>
                         </a>
-                        <a href="{html.escape(site['phoneHref'])}" class="btn btn-glass">
+                        <a href="{html.escape(site['phoneHref'])}" class="btn btn-outline">
                             <span>Позвонить: {html.escape(site['phone'])}</span>
                         </a>
-                        <a href="{html.escape(site['instagramUrl'])}" class="btn btn-glass" target="_blank" rel="noopener noreferrer">
-                            {INSTAGRAM_SVG}
+                        <a href="{html.escape(site['instagramUrl'])}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
                             <span>Instagram</span>
                         </a>
                     </div>
@@ -530,22 +430,20 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
 
     <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Полноэкранный просмотр чертежей и визуализаций">
         <div class="lightbox-topbar">
-            <div class="lightbox-pill lightbox-meta">
-                <span id="lightbox-counter">1 / {count}</span>
-            </div>
-            <div class="lightbox-pill">
-                <button id="lightbox-download" type="button" class="hud-btn" aria-label="Скачать фото (клавиша E)">
+            <span id="lightbox-counter" class="lightbox-meta">1 / {count}</span>
+            <div class="lightbox-bar-group">
+                <button id="lightbox-download" type="button" class="hud-btn" aria-label="Скачать фото">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                     <span class="hud-btn-label">Скачать</span>
                 </button>
-                <button id="lightbox-close" type="button" class="hud-btn" aria-label="Закрыть просмотр (Esc)">
+                <button id="lightbox-close" type="button" class="hud-btn" aria-label="Закрыть просмотр">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     <span>Закрыть</span>
                 </button>
             </div>
         </div>
 
-        <button id="lightbox-prev" type="button" class="lightbox-arrow lightbox-arrow--prev" aria-label="Предыдущий кадр (клавиша A)">
+        <button id="lightbox-prev" type="button" class="lightbox-arrow lightbox-arrow--prev" aria-label="Предыдущий кадр">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
 
@@ -553,26 +451,21 @@ def build_project_page(site: dict, projects: list, p: dict, idx: int) -> None:
             <img id="lightbox-img" class="lightbox-stage-img" src="{html.escape(imgs[0]['src'])}" alt="{title}">
         </div>
 
-        <button id="lightbox-next" type="button" class="lightbox-arrow lightbox-arrow--next" aria-label="Следующий кадр (клавиша D)">
+        <button id="lightbox-next" type="button" class="lightbox-arrow lightbox-arrow--next" aria-label="Следующий кадр">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
 
         <div class="lightbox-bottombar">
-            <div class="lightbox-pill" role="group" aria-label="Управление масштабом">
-                <button id="lightbox-zoom-out" type="button" class="hud-btn" aria-label="Уменьшить (клавиша S или минус)">
+            <div class="lightbox-bar-group" role="group" aria-label="Управление масштабом">
+                <button id="lightbox-zoom-out" type="button" class="hud-btn" aria-label="Уменьшить">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M8 11h6"/></svg>
                 </button>
-                <button id="lightbox-zoom-reset" type="button" class="hud-btn" aria-label="Сбросить масштаб до 100% (клавиша R)">
+                <button id="lightbox-zoom-reset" type="button" class="hud-btn" aria-label="Сбросить масштаб до 100%">
                     <span id="lightbox-zoom" class="zoom-readout">100%</span>
                 </button>
-                <button id="lightbox-zoom-in" type="button" class="hud-btn" aria-label="Увеличить (клавиша W или плюс)">
+                <button id="lightbox-zoom-in" type="button" class="hud-btn" aria-label="Увеличить">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
                 </button>
-            </div>
-            <div class="shortcut-hints lightbox-pill">
-                <span class="hint-item"><kbd class="keycap">A</kbd><kbd class="keycap">D</kbd><span>листать</span></span>
-                <span class="hint-item"><kbd class="keycap">W</kbd><kbd class="keycap">S</kbd><span>или скролл: зум</span></span>
-                <span class="hint-item"><kbd class="keycap">E</kbd><span>скачать</span></span>
             </div>
         </div>
     </div>
