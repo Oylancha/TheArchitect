@@ -7,8 +7,8 @@
     "instagramUrl": "https://www.instagram.com/bulat_architecture?gwpx=MTVjcWt6M3k3amV3Yw==",
     "heroImage": {
       "src": "assets/images/hero/main.jpg",
-      "width": 3888,
-      "height": 2430,
+      "width": 2400,
+      "height": 1338,
       "alt": "Архитектурный павильон с отражением в воде"
     }
   },
@@ -145,6 +145,46 @@
         }
       ],
       "images": [
+        {
+          "src": "assets/images/project2/project2-10.jpeg",
+          "width": 2400,
+          "height": 1172
+        },
+        {
+          "src": "assets/images/project2/project2-12.jpeg",
+          "width": 2400,
+          "height": 1341
+        },
+        {
+          "src": "assets/images/project2/project2-13.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
+        {
+          "src": "assets/images/project2/project2-11.jpeg",
+          "width": 2400,
+          "height": 1341
+        },
+        {
+          "src": "assets/images/project2/project2-6.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
+        {
+          "src": "assets/images/project2/project2-7.jpeg",
+          "width": 2400,
+          "height": 1169
+        },
+        {
+          "src": "assets/images/project2/project2-9.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
+        {
+          "src": "assets/images/project2/project2-8.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
         {
           "src": "assets/images/project2/project2-1.jpeg",
           "width": 1600,
@@ -581,6 +621,26 @@
         }
       ],
       "images": [
+        {
+          "src": "assets/images/project7/project7-6.jpeg",
+          "width": 2400,
+          "height": 1234
+        },
+        {
+          "src": "assets/images/project7/project7-7.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
+        {
+          "src": "assets/images/project7/project7-10.jpeg",
+          "width": 2400,
+          "height": 1188
+        },
+        {
+          "src": "assets/images/project7/project7-9.jpeg",
+          "width": 2400,
+          "height": 1340
+        },
         {
           "src": "assets/images/project7/project7-1.jpeg",
           "width": 1558,
@@ -1050,39 +1110,39 @@
       ],
       "images": [
         {
-          "src": "assets/images/project12/project12-1.jpeg",
-          "width": 1280,
-          "height": 623
+          "src": "assets/images/project12/project12-11.jpeg",
+          "width": 2400,
+          "height": 1340
         },
         {
-          "src": "assets/images/project12/project12-2.jpeg",
-          "width": 1970,
-          "height": 960
+          "src": "assets/images/project12/project12-13.jpeg",
+          "width": 2400,
+          "height": 1188
         },
         {
-          "src": "assets/images/project12/project12-3.jpeg",
-          "width": 1280,
-          "height": 623
+          "src": "assets/images/project12/project12-14.jpeg",
+          "width": 2400,
+          "height": 1172
         },
         {
-          "src": "assets/images/project12/project12-4.jpeg",
-          "width": 1280,
-          "height": 623
+          "src": "assets/images/project12/project12-12.jpeg",
+          "width": 2400,
+          "height": 1340
         },
         {
-          "src": "assets/images/project12/project12-5.jpeg",
-          "width": 1280,
-          "height": 623
+          "src": "assets/images/project12/project12-15.jpeg",
+          "width": 2400,
+          "height": 1340
         },
         {
-          "src": "assets/images/project12/project12-6.jpeg",
-          "width": 1970,
-          "height": 960
+          "src": "assets/images/project12/project12-16.jpeg",
+          "width": 2400,
+          "height": 1172
         },
         {
-          "src": "assets/images/project12/project12-7.jpeg",
-          "width": 1970,
-          "height": 960
+          "src": "assets/images/project12/project12-17.jpeg",
+          "width": 2400,
+          "height": 1340
         },
         {
           "src": "assets/images/project12/project12-8.jpeg",
